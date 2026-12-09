@@ -1,5 +1,5 @@
 /* Saisonale Dekoration.
-   Mütze auf dem Logo: 1.12. bis 6.1.
+   Mütze auf dem Logo: 1.12. bis 6.1. (derzeit ausgeschaltet, Schalter MUETZE)
    Schneekristalle im Hintergrund: 1.12. bis Ende Februar.
    Test: ?saison=xmas | neujahr | winter | sommer */
 (function(){
@@ -10,12 +10,13 @@
   if(q==='winter'){advent=false;winter=true;}
   if(q==='sommer'){advent=false;winter=false;}
   if(!advent&&!winter) return;
+  var MUETZE=false; /* Mütze auf dem Logo: true = an, false = aus */
 
   var css=
   ".sd-muetze{position:absolute;left:-13px;top:-15px;width:38px;height:auto;transform:rotate(-12deg);pointer-events:none}"+
-  ".sd-flocke{position:absolute;z-index:-1;pointer-events:none;opacity:.2;animation:sdDreh 140s linear infinite}"+
+  ".sd-flocke{position:absolute;z-index:-1;pointer-events:none;opacity:.26;animation:sdDreh 140s linear infinite}"+
   "@keyframes sdDreh{to{transform:rotate(360deg)}}"+
-  "@media(max-width:768px){.sd-flocke{width:96px !important;opacity:.16}.sd-flocke.sd-nurdesk{display:none}}"+
+  "@media(max-width:768px){.sd-flocke{width:130px !important;opacity:.2}.sd-flocke.sd-nurdesk{display:none}}"+
   ".sd-band{position:absolute;left:0;right:0;height:64px;pointer-events:none;overflow:hidden}"+
   ".sd-band>svg.sd-huegel{position:absolute;inset:0;width:100%;height:100%}"+
   ".sd-zug{position:absolute;bottom:5px;left:0;width:230px;animation:sdZug 42s linear -5s infinite}.sd-zug svg{display:block;width:100%;height:auto;overflow:visible}"+
@@ -27,7 +28,7 @@
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
   function start(){
-    if(advent){
+    if(advent&&MUETZE){
       var logo=document.querySelector('header[data-screen-label="Nav"] > a img');
       if(logo&&logo.parentNode){
         logo.parentNode.style.position='relative';
@@ -36,9 +37,11 @@
       }
     }
     if(winter){
+      var s25=document.querySelector('[data-screen-label="Seit 1925"]');
+      if(s25) s25.style.backgroundImage='linear-gradient(180deg,#E3EBF5 0,#F3F6FA 70px,#FFFFFF 190px)';
       var plan=[
-        ['Seit 1925','schnee-1',230,'left:3%;top:40px',''],
-        ['Seit 1925','schnee-2',160,'right:5%;bottom:30px','sd-nurdesk'],
+        ['Seit 1925','schnee-1',310,'left:2%;top:26px',''],
+        ['Seit 1925','schnee-2',230,'right:4%;bottom:18px','sd-nurdesk'],
         ['Bewertungen','schnee-3',200,'left:6%;top:30px',''],
         ['Bewertungen','schnee-1',140,'right:8%;bottom:20px','sd-nurdesk']
       ];
@@ -63,7 +66,7 @@
   }
   function rentier(){
     /* Rentier mit Schlitten: unter dem Hero und über dem Footer (1.12. bis 6.1.) */
-    band('Seit 1925','top',['#E3EBF5','#FFFFFF']);
+    /* unter dem Hero kein Rentier mehr, dort nur der zarte Verlauf (siehe start) */
     band('Kontakt','bottom',['#FFFFFF','#F1EFE9']);
   }
   if(advent){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',rentier); else rentier(); }

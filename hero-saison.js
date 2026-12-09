@@ -24,6 +24,7 @@
   var css=
   "@font-face{font-family:'Dancing Script';src:url('assets/fonts/DancingScript-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}"+
   ".sh-ov,.sh-ms,.sh-mob{display:none}"+
+  ".sh-flocke{display:inline-block !important;width:56px !important;height:56px !important;max-width:none !important;vertical-align:-8px;margin-left:12px;animation:shDreh 60s linear infinite}@keyframes shDreh{to{transform:rotate(360deg)}}@media(max-width:768px){.sh-flocke{width:34px !important;height:34px !important;vertical-align:-5px;margin-left:8px}}@media(prefers-reduced-motion:reduce){.sh-flocke{animation:none}}"+
   ".sh-ov{position:absolute;inset:0;border-radius:18px;pointer-events:none}"+
   "@keyframes shStern{0%,100%{filter:drop-shadow(0 0 4px rgba(242,207,78,.45))}50%{filter:drop-shadow(0 0 14px rgba(255,220,110,.95)) drop-shadow(0 0 26px rgba(255,220,110,.45))}}"+
   "@keyframes shSternM{0%,100%{filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 4px rgba(242,190,60,.5))}50%{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 14px rgba(255,205,80,1))}}"+
@@ -78,7 +79,7 @@
     return '<svg class="'+cls+'" aria-hidden="true" viewBox="0 0 64 64"><polygon points="'+p.join(' ')+'" fill="'+fill+'"/></svg>';
   }
 
-  if(!karte){ h1.innerHTML='Frostige Tage.<br>Warmes Lächeln.'; return; }
+  if(!karte){ h1.innerHTML='<span style="white-space:nowrap">Frostige Tage.<img class="sh-flocke" src="assets/schnee-1.webp" alt="" aria-hidden="true"></span><br>Warmes Lächeln.'; return; }
 
   var jahr=(m===12)?d.getFullYear()+1:d.getFullYear();
   var T=(s==='xmas')?{

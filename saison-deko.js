@@ -17,14 +17,15 @@
   ".sd-flocke{position:absolute;z-index:-1;pointer-events:none;opacity:.26;animation:sdDreh 140s linear infinite}"+
   "@keyframes sdDreh{to{transform:rotate(360deg)}}"+
   "@media(max-width:768px){.sd-flocke{width:130px !important;opacity:.2}.sd-flocke.sd-nurdesk{display:none}}"+
-  ".sd-band{position:absolute;left:0;right:0;height:64px;pointer-events:none;overflow:hidden}"+
+  ".sd-band{position:absolute;left:0;right:0;height:118px;pointer-events:none;overflow:hidden}"+
+  ".sd-zug.sd-bild{width:330px;bottom:2px}.sd-zug.sd-bild img{display:block;width:100%;height:auto;animation:sdRein 1.6s ease-in-out infinite}"+
   ".sd-band>svg.sd-huegel{position:absolute;inset:0;width:100%;height:100%}"+
   ".sd-zug{position:absolute;bottom:5px;left:0;width:230px;animation:sdZug 42s linear -5s infinite}.sd-zug svg{display:block;width:100%;height:auto;overflow:visible}"+
   "@keyframes sdZug{0%{transform:translateX(-260px)}100%{transform:translateX(100vw)}}"+
   ".sd-leg1{animation:sdLeg 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:top}.sd-leg2{animation:sdLeg 1.2s ease-in-out infinite reverse;transform-box:fill-box;transform-origin:top}.sd-rein{animation:sdRein 1.2s ease-in-out infinite}"+
   "@keyframes sdLeg{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}@keyframes sdRein{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8px)}}"+
-  "@media(max-width:768px){.sd-band{height:50px}.sd-zug{width:170px;animation-duration:22s;animation-delay:-5s}}"+
-  "@media(prefers-reduced-motion:reduce){.sd-flocke,.sd-leg1,.sd-leg2,.sd-rein{animation:none}.sd-zug{animation:none;transform:translateX(24px)}}";
+  "@media(max-width:768px){.sd-band{height:84px}.sd-zug,.sd-zug.sd-bild{width:230px;animation-duration:24s;animation-delay:-6s}}"+
+  "@media(prefers-reduced-motion:reduce){.sd-flocke,.sd-leg1,.sd-leg2,.sd-rein{animation:none}.sd-zug{animation:none;transform:translateX(24px)}.sd-zug.sd-bild img{animation:none}}";
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
   function start(){
@@ -39,6 +40,8 @@
     if(winter){
       var s25=document.querySelector('[data-screen-label="Seit 1925"]');
       if(s25) s25.style.backgroundImage='linear-gradient(180deg,#E3EBF5 0,#F3F6FA 70px,#FFFFFF 190px)';
+      var hero=document.querySelector('[data-screen-label="Hero"]');
+      if(hero) hero.style.backgroundImage='linear-gradient(180deg,#F1EFE9 0,#EAEDF0 35%,#E3EBF5 100%)';
       var plan=[
         ['Seit 1925','schnee-1',310,'left:2%;top:26px',''],
         ['Seit 1925','schnee-2',230,'right:4%;bottom:18px','sd-nurdesk'],
@@ -59,9 +62,9 @@
     var sec=document.querySelector('[data-screen-label="'+label+'"]'); if(!sec) return;
     sec.style.position='relative'; sec.style.overflow='hidden';
     var b=document.createElement('div'); b.className='sd-band'; b.setAttribute('aria-hidden','true'); b.style[wo]='0';
-    if(wo==='bottom'){ var pb=parseFloat(getComputedStyle(sec).paddingBottom)||0; sec.style.paddingBottom=(pb+52)+'px'; }
+    if(wo==='bottom'){ var pb=parseFloat(getComputedStyle(sec).paddingBottom)||0; sec.style.paddingBottom=(pb+84)+'px'; }
     if(wo==='top'){ var pt=parseFloat(getComputedStyle(sec).paddingTop)||0; sec.style.paddingTop=(pt+30)+'px'; }
-    b.innerHTML='<svg class="sd-huegel" viewBox="0 0 1200 64" preserveAspectRatio="none"><defs><linearGradient id="sdg'+label.length+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+fuell[0]+'"/><stop offset="1" stop-color="'+fuell[1]+'"/></linearGradient></defs><path d="M0,64 L0,26 Q150,4 300,22 T600,20 T900,24 T1200,14 L1200,64 Z" fill="url(#sdg'+label.length+')"/></svg><div class="sd-zug">'+ZUG+'</div>';
+    b.innerHTML='<svg class="sd-huegel" viewBox="0 0 1200 64" preserveAspectRatio="none"><defs><linearGradient id="sdg'+label.length+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+fuell[0]+'"/><stop offset="1" stop-color="'+fuell[1]+'"/></linearGradient></defs><path d="M0,64 L0,44 Q150,30 300,42 T600,40 T900,43 T1200,36 L1200,64 Z" fill="url(#sdg'+label.length+')"/></svg><div class="sd-zug sd-bild"><img src="assets/rentier-gespann.webp" alt=""></div>';
     sec.appendChild(b);
   }
   function rentier(){

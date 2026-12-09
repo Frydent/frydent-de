@@ -16,15 +16,16 @@
   ".sd-muetze{position:absolute;left:-13px;top:-15px;width:38px;height:auto;transform:rotate(-12deg);pointer-events:none}"+
   ".sd-flocke{position:absolute;z-index:-1;pointer-events:none;opacity:.26;animation:sdDreh 140s linear infinite}"+
   "@keyframes sdDreh{to{transform:rotate(360deg)}}"+
+  ".sd-flocke.sd-foto{z-index:1;width:44% !important;height:auto;right:5%;top:7%;opacity:.5}"+
   "@media(max-width:768px){.sd-flocke{width:130px !important;opacity:.2}.sd-flocke.sd-nurdesk{display:none}}"+
-  ".sd-band{position:absolute;left:0;right:0;height:118px;pointer-events:none;overflow:hidden}"+
-  ".sd-zug.sd-bild{width:340px;bottom:2px;left:13%;animation:none}.sd-zug.sd-bild img{display:block;width:100%;height:auto}"+
-  ".sd-band>svg.sd-huegel{position:absolute;inset:0;width:100%;height:100%}"+
+  ".sd-band{position:absolute;left:0;right:0;height:150px;pointer-events:none;overflow:hidden}"+
+  ".sd-zug.sd-bild{width:430px;bottom:2px;left:11%;animation:none}.sd-zug.sd-bild img{display:block;width:100%;height:auto}"+
+  ".sd-band>svg.sd-huegel{position:absolute;left:0;right:0;bottom:0;width:100%;height:64px}"+
   ".sd-zug{position:absolute;bottom:5px;left:0;width:230px;animation:sdZug 42s linear -5s infinite}.sd-zug svg{display:block;width:100%;height:auto;overflow:visible}"+
   "@keyframes sdZug{0%{transform:translateX(-260px)}100%{transform:translateX(100vw)}}"+
   ".sd-leg1{animation:sdLeg 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:top}.sd-leg2{animation:sdLeg 1.2s ease-in-out infinite reverse;transform-box:fill-box;transform-origin:top}.sd-rein{animation:sdRein 1.2s ease-in-out infinite}"+
   "@keyframes sdLeg{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}@keyframes sdRein{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8px)}}"+
-  "@media(max-width:768px){.sd-band{height:84px}.sd-zug{width:170px;animation-duration:22s;animation-delay:-5s}.sd-zug.sd-bild{width:236px;left:34px}}"+
+  "@media(max-width:768px){.sd-band{height:104px}.sd-zug{width:170px;animation-duration:22s;animation-delay:-5s}.sd-zug.sd-bild{width:290px;left:24px}}"+
   "@media(prefers-reduced-motion:reduce){.sd-flocke,.sd-leg1,.sd-leg2,.sd-rein{animation:none}.sd-zug{animation:none;transform:translateX(24px)}.sd-zug.sd-bild{transform:none}}";
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
@@ -43,11 +44,15 @@
       var hero=document.querySelector('[data-screen-label="Hero"]');
       if(hero) hero.style.backgroundImage='linear-gradient(180deg,#F1EFE9 0,#EAEDF0 35%,#E3EBF5 100%)';
       var plan=[
-        ['Seit 1925','schnee-1',240,'left:10%;top:84px',''],
-        ['Praxis','schnee-2',360,'right:1.5%;bottom:24px',''],
+        ['Seit 1925','schnee-1',300,'left:8%;top:62px',''],
         ['Kinder','schnee-1',300,'right:7%;top:10px',''],
         ['Bewertungen','schnee-3',280,'left:5%;top:18px','']
       ];
+      var foto=document.getElementById('c-praxis');
+      if(foto&&foto.parentNode){
+        var ff=document.createElement('img'); ff.src='assets/schnee-2.webp'; ff.alt=''; ff.setAttribute('aria-hidden','true'); ff.loading='lazy';
+        ff.className='sd-flocke sd-foto'; foto.parentNode.appendChild(ff);
+      }
       plan.forEach(function(p){
         var sec=document.querySelector('[data-screen-label="'+p[0]+'"]'); if(!sec) return;
         sec.style.position='relative'; sec.style.isolation='isolate'; sec.style.overflow='hidden';
@@ -62,7 +67,7 @@
     var sec=document.querySelector('[data-screen-label="'+label+'"]'); if(!sec) return;
     sec.style.position='relative'; sec.style.overflow='hidden';
     var b=document.createElement('div'); b.className='sd-band'; b.setAttribute('aria-hidden','true'); b.style[wo]='0';
-    if(wo==='bottom'){ var pb=parseFloat(getComputedStyle(sec).paddingBottom)||0; sec.style.paddingBottom=(pb+84)+'px'; }
+    if(wo==='bottom'){ var pb=parseFloat(getComputedStyle(sec).paddingBottom)||0; sec.style.paddingBottom=(pb+(window.innerWidth>768?112:76))+'px'; }
     if(wo==='top'){ var pt=parseFloat(getComputedStyle(sec).paddingTop)||0; sec.style.paddingTop=(pt+30)+'px'; }
     b.innerHTML='<svg class="sd-huegel" viewBox="0 0 1200 64" preserveAspectRatio="none"><defs><linearGradient id="sdg'+label.length+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+fuell[0]+'"/><stop offset="1" stop-color="'+fuell[1]+'"/></linearGradient></defs><path d="M0,64 L0,44 Q150,30 300,42 T600,40 T900,43 T1200,36 L1200,64 Z" fill="url(#sdg'+label.length+')"/></svg><div class="sd-zug sd-bild"><img src="assets/rentier-gespann.webp" alt=""></div>';
     sec.appendChild(b);

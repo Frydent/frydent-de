@@ -20,6 +20,7 @@
   var SEITEN={
     'index':[
       ['Seit 1925','schnee-1',300,'left:8%;top:62px',''],
+      ['Praxis','schnee-2',360,'right:1.5%;bottom:24px','sd-nurdesk'],
       ['Kinder','schnee-1',300,'right:7%;top:10px',''],
       ['Bewertungen','schnee-3',280,'left:5%;top:18px','']
     ],
@@ -66,8 +67,8 @@
   ".sd-muetze{position:absolute;left:-13px;top:-15px;width:38px;height:auto;transform:rotate(-12deg);pointer-events:none}"+
   ".sd-flocke{position:absolute;z-index:-1;pointer-events:none;opacity:.26;animation:sdDreh 140s linear infinite}"+
   "@keyframes sdDreh{to{transform:rotate(360deg)}}"+
-  ".sd-flocke.sd-foto{z-index:1;width:66% !important;height:auto;right:-11%;top:-16%;opacity:.3;filter:brightness(1.3)}"+
-  ".sd-flocke.sd-fotofrei{z-index:1;opacity:.3;filter:brightness(1.3)}@media(max-width:768px){.sd-flocke.sd-fotofrei{display:none}}@media(min-width:769px){.sd-flocke.sd-foto{display:none}}"+
+  ".sd-flocke.sd-foto{z-index:1;width:66% !important;height:auto;right:-15%;top:-17%;opacity:.27;filter:brightness(1.22)}"+
+  "@media(min-width:769px){.sd-flocke.sd-foto{display:none}}"+
   "@media(max-width:768px){.sd-flocke{width:130px !important;opacity:.2}.sd-flocke.sd-nurdesk{display:none}}"+
   ".sd-band{position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;overflow:hidden}"+
   ".sd-band>svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:64px}"+
@@ -87,18 +88,8 @@
     var hero=document.querySelector('[data-screen-label="Hero"]');
     if(hero) hero.style.backgroundImage='linear-gradient(180deg,#F1EFE9 0,#EAEDF0 35%,#E3EBF5 100%)';
     var foto=document.getElementById('c-praxis');
-    if(foto&&foto.parentNode){
-      /* Handy: Kristall im Foto, an der Ecke beschnitten. Desktop: Kristall ragt über die Ecke des Fotos hinaus. */
-      var box=foto.parentNode; box.appendChild(bild('schnee-2','sd-flocke sd-foto'));
-      var prax=document.querySelector('[data-screen-label="Praxis"]');
-      if(prax){
-        prax.style.position='relative'; prax.style.overflow='hidden';
-        var frei=bild('schnee-2','sd-flocke sd-fotofrei'); frei.loading='eager'; prax.appendChild(frei);
-        var setzen=function(){ var r=box.getBoundingClientRect(), p=prax.getBoundingClientRect(), g=r.width*.66;
-          frei.style.cssText='width:'+g+'px;height:auto;left:'+(r.right-p.left-g+r.width*.11)+'px;top:'+(r.top-p.top-r.height*.16)+'px'; };
-        setzen(); window.addEventListener('resize',setzen); window.addEventListener('load',setzen);
-      }
-    }
+    /* Handy: Kristall im Foto von Tatiana, an der Ecke beschnitten. Desktop: großer Kristall rechts im Abschnitt (siehe SEITEN). */
+    if(foto&&foto.parentNode) foto.parentNode.appendChild(bild('schnee-2','sd-flocke sd-foto'));
 
     (SEITEN[seite]||[]).forEach(function(p){
       var sec=document.querySelector('[data-screen-label="'+p[0]+'"]'); if(!sec) return;

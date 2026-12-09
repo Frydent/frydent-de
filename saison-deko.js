@@ -16,8 +16,7 @@
   ".sd-muetze{position:absolute;left:-13px;top:-15px;width:38px;height:auto;transform:rotate(-12deg);pointer-events:none}"+
   ".sd-flocke{position:absolute;z-index:-1;pointer-events:none;opacity:.26;animation:sdDreh 140s linear infinite}"+
   "@keyframes sdDreh{to{transform:rotate(360deg)}}"+
-  ".sd-halb{--g:270px;width:var(--g);height:auto;right:22%;top:calc(var(--g) / -2 - 28px);z-index:0}"+
-  "@media(max-width:768px){.sd-flocke{width:130px !important;opacity:.2}.sd-flocke.sd-nurdesk{display:none}.sd-halb{--g:130px;right:8%}}"+
+  "@media(max-width:768px){.sd-flocke{width:130px !important;opacity:.2}.sd-flocke.sd-nurdesk{display:none}}"+
   ".sd-band{position:absolute;left:0;right:0;height:118px;pointer-events:none;overflow:hidden}"+
   ".sd-zug.sd-bild{width:340px;bottom:2px;left:13%;animation:none}.sd-zug.sd-bild img{display:block;width:100%;height:auto}"+
   ".sd-band>svg.sd-huegel{position:absolute;inset:0;width:100%;height:100%}"+
@@ -46,15 +45,9 @@
       var plan=[
         ['Seit 1925','schnee-1',240,'left:10%;top:84px',''],
         ['Praxis','schnee-2',360,'right:1.5%;bottom:24px',''],
+        ['Kinder','schnee-1',300,'right:7%;top:10px',''],
         ['Bewertungen','schnee-3',280,'left:5%;top:18px','']
       ];
-      var kind=document.querySelector('[data-screen-label="Kinder"]');
-      if(kind&&kind.parentNode){
-        var wrap=kind.parentNode;
-        var halb=function(){ var f=document.createElement('img'); f.src='assets/schnee-1.webp'; f.alt=''; f.setAttribute('aria-hidden','true'); f.className='sd-flocke sd-halb'; return f; };
-        var anker=document.createElement('div'); anker.setAttribute('aria-hidden','true'); anker.style.cssText='position:relative;height:0;z-index:1;pointer-events:none'; anker.appendChild(halb());
-        wrap.insertBefore(anker,kind);
-      }
       plan.forEach(function(p){
         var sec=document.querySelector('[data-screen-label="'+p[0]+'"]'); if(!sec) return;
         sec.style.position='relative'; sec.style.isolation='isolate'; sec.style.overflow='hidden';

@@ -48,8 +48,12 @@
   "@media(max-width:768px){"+
     ".sh-on #c-hero{object-position:74% 50% !important}"+
     ".sh-on .hero-kicker{color:#9C6A08 !important;font-weight:700 !important}"+
-    ".sh-winter .hero-txt h1{color:#14408F !important}"+
     ".sh-stern{display:none}"+
+    ".sh-winter .sh-ov{display:block;background:radial-gradient(ellipse 95% 62% at 0% 100%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.42) 38%,rgba(255,255,255,.16) 68%,rgba(255,255,255,0) 100%)}"+
+    ".sh-winter .hero-txt{padding-bottom:0 !important;justify-content:flex-start !important}"+
+    ".sh-winter .hero-txt h1{margin-top:auto !important;font-size:32px !important;font-weight:600 !important;color:#123A85 !important;text-shadow:0 0 6px #fff,0 0 12px #fff,0 0 20px rgba(255,255,255,.9),0 1px 2px #fff !important}"+
+    ".sh-winter .hero-btns{margin-top:6px !important;margin-bottom:22px !important;transform:none !important}"+
+    ".sh-winter .hero-btns .hbtn-light,.sh-winter .hero-sign{display:none !important}"+
     ".sh-karte .sh-ov{display:block;background:radial-gradient(ellipse 95% 62% at 0% 100%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.42) 38%,rgba(255,255,255,.16) 68%,rgba(255,255,255,0) 100%)}"+
     ".sh-karte .hero-btns,.sh-karte .hero-sign{display:none !important}"+
     ".sh-karte .hero-txt{padding-bottom:34px !important;justify-content:flex-start !important}"+
@@ -57,7 +61,7 @@
     ".sh-karte .hero-txt h1{margin-top:0 !important;font-size:36px !important;font-weight:600 !important;color:#123A85 !important;text-shadow:0 0 6px #fff,0 0 12px #fff,0 0 20px rgba(255,255,255,.9),0 1px 2px #fff !important}"+
     ".sh-karte .sh-mob{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;line-height:1.35;color:#16223F;max-width:235px;text-shadow:0 0 6px #fff,0 0 12px #fff,0 0 18px #fff}"+
   "}"+
-  "@media(max-width:380px){.sh-karte .hero-txt h1{font-size:33px !important}.sh-on .hero-kicker{font-size:11px !important;letter-spacing:1px !important;white-space:nowrap}}"+
+  "@media(max-width:380px){.sh-karte .hero-txt h1{font-size:33px !important}.sh-winter .hero-txt h1{font-size:31px !important}.sh-on .hero-kicker{font-size:11px !important;letter-spacing:1px !important;white-space:nowrap}}"+
   "@media(prefers-reduced-motion:reduce){.sh-stern,.sh-ms{animation:none !important}}";
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 

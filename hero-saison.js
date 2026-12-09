@@ -48,7 +48,7 @@
   "}"+
   /* Handy */
   "@media(max-width:768px){"+
-    ".sh-on #c-hero{object-position:74% 50% !important}"+
+    ".sh-on #c-hero{object-position:79% 50% !important}"+
     ".sh-hoch{height:clamp(520px,142vw,640px) !important}"+
     ".sh-on .hero-kicker{display:none !important}"+
     ".sh-stern{display:none}"+

@@ -38,8 +38,8 @@
     ".sh-karte .hero-btns{display:none !important}"+
     ".sh-karte .hero-sign span{color:#fff !important}"+
     ".sh-karte .hero-sign span+span{color:rgba(255,255,255,.92) !important}"+
-    ".sh-karte #hero-sign-nikolina{font-family:'Dancing Script',cursive !important;font-size:31px !important;color:#F2CF4E !important;transform:none !important;margin-top:36px !important}"+
-    ".sh-stern{width:64px;height:64px;vertical-align:-6px;margin-left:14px;animation:shStern 3.2s ease-in-out infinite}"+
+    ".sh-karte #hero-sign-nikolina{font-family:'Quicksand',sans-serif !important;font-size:21px !important;font-weight:600 !important;letter-spacing:1.4px !important;line-height:1.2 !important;color:#E2C26A !important;transform:none !important;margin-top:34px !important}"+
+    ".sh-stern{display:inline-block !important;width:72px !important;height:72px !important;max-width:none !important;vertical-align:-11px;margin-left:12px;animation:shStern 3.2s ease-in-out infinite}"+
     ".sh-winter .sh-ov{background:linear-gradient(90deg,rgba(244,247,251,.92) 0%,rgba(244,247,251,.82) 28%,rgba(244,247,251,.45) 44%,rgba(244,247,251,0) 58%)}"+
     ".sh-winter .hero-kicker{color:#9C6A08 !important;font-weight:700 !important}"+
     ".sh-winter .hero-txt h1{color:#14408F !important}"+
@@ -58,7 +58,7 @@
     ".sh-karte .sh-ov{display:block;background:radial-gradient(ellipse 95% 62% at 0% 100%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.42) 38%,rgba(255,255,255,.16) 68%,rgba(255,255,255,0) 100%)}"+
     ".sh-karte .hero-btns,.sh-karte .hero-sign{display:none !important}"+
     ".sh-karte .hero-txt{padding-bottom:34px !important;justify-content:flex-start !important}"+
-    ".sh-karte .sh-ms{display:block;margin-top:auto;margin-bottom:1px;width:42px;height:42px;animation:shSternM 3.2s ease-in-out infinite}"+
+    ".sh-karte .sh-ms{display:block;margin-top:auto;margin-bottom:0;width:50px !important;height:50px !important;max-width:none !important;animation:shSternM 3.2s ease-in-out infinite}"+
     ".sh-karte .hero-txt h1{margin-top:0 !important;font-size:36px !important;font-weight:600 !important;color:#123A85 !important;text-shadow:0 0 6px #fff,0 0 12px #fff,0 0 20px rgba(255,255,255,.9),0 1px 2px #fff !important}"+
     ".sh-karte .sh-mob{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;line-height:1.35;color:#16223F;max-width:235px;text-shadow:0 0 6px #fff,0 0 12px #fff,0 0 18px #fff}"+
   "}"+
@@ -73,10 +73,8 @@
   var ov=document.createElement('div'); ov.className='sh-ov'; ov.setAttribute('aria-hidden','true');
   txt.parentNode.insertBefore(ov,txt);
 
-  function stern(cls,fill){
-    var p=[],i,r,a;
-    for(i=0;i<16;i++){ r=(i%2===0)?((i%4===0)?30:17):5; a=-Math.PI/2+i*Math.PI/8; p.push((32+r*Math.cos(a)).toFixed(1)+','+(32+r*Math.sin(a)).toFixed(1)); }
-    return '<svg class="'+cls+'" aria-hidden="true" viewBox="0 0 64 64"><polygon points="'+p.join(' ')+'" fill="'+fill+'"/></svg>';
+  function stern(cls){
+    return '<img class="'+cls+'" src="assets/stern-gold.webp" alt="" aria-hidden="true">';
   }
 
   if(!karte){ h1.innerHTML='<span style="white-space:nowrap">Frostige Tage.<img class="sh-flocke" src="assets/schnee-1.webp" alt="" aria-hidden="true"></span><br>Warmes Lächeln.'; return; }
@@ -91,8 +89,8 @@
     z:'Wir wünschen Ihnen Gesundheit, Glück und Zuversicht für '+jahr+'.',
     k:'Ein gesundes '+jahr+' wünscht Ihr FRYDENT Team.'
   };
-  h1.innerHTML=T.h+stern('sh-stern','#F2CF4E');
-  h1.insertAdjacentHTML('beforebegin',stern('sh-ms','#D9960C'));
+  h1.innerHTML=T.h+stern('sh-stern');
+  h1.insertAdjacentHTML('beforebegin',stern('sh-ms'));
   var sp=sign.querySelectorAll('span');
   if(sp.length>=3){ sp[0].textContent='Herzlichen Dank für Ihr Vertrauen.'; sp[1].textContent=T.z; sp[2].textContent='Ihr FRYDENT Team'; }
   var mob=document.createElement('span'); mob.className='sh-mob'; mob.textContent=T.k;

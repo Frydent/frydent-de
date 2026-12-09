@@ -16,7 +16,7 @@
   ".sd-muetze{position:absolute;left:-13px;top:-15px;width:38px;height:auto;transform:rotate(-12deg);pointer-events:none}"+
   ".sd-flocke{position:absolute;z-index:-1;pointer-events:none;opacity:.26;animation:sdDreh 140s linear infinite}"+
   "@keyframes sdDreh{to{transform:rotate(360deg)}}"+
-  ".sd-flocke.sd-foto{z-index:1;width:66% !important;height:auto;right:-15%;top:-17%;opacity:.42;filter:brightness(1.22)}"+
+  ".sd-flocke.sd-foto{z-index:1;width:66% !important;height:auto;right:-15%;top:-17%;opacity:.27;filter:brightness(1.22)}"+
   "@media(max-width:768px){.sd-flocke{width:130px !important;opacity:.2}.sd-flocke.sd-nurdesk{display:none}}"+
   ".sd-band{position:absolute;left:0;right:0;height:150px;pointer-events:none;overflow:hidden}"+
   ".sd-zug.sd-bild{width:430px;bottom:2px;left:11%;animation:none}.sd-zug.sd-bild img{display:block;width:100%;height:auto}"+

@@ -26,7 +26,7 @@
   ".sh-ov,.sh-ms,.sh-mob{display:none}"+
   ".sh-flocke{display:inline-block !important;width:56px !important;height:56px !important;max-width:none !important;vertical-align:-8px;margin-left:12px;animation:shDreh 60s linear infinite}@keyframes shDreh{to{transform:rotate(360deg)}}@media(max-width:768px){.sh-flocke{width:34px !important;height:34px !important;vertical-align:-5px;margin-left:8px}}@media(prefers-reduced-motion:reduce){.sh-flocke{animation:none}}"+
   ".sh-ov{position:absolute;inset:0;border-radius:18px;pointer-events:none}"+
-  "@keyframes shStern{0%,100%{filter:drop-shadow(0 0 4px rgba(242,207,78,.45))}50%{filter:drop-shadow(0 0 14px rgba(255,220,110,.95)) drop-shadow(0 0 26px rgba(255,220,110,.45))}}"+
+  "@keyframes shStern{0%,100%{filter:saturate(.88) drop-shadow(0 0 3px rgba(242,207,78,.3))}50%{filter:saturate(.88) drop-shadow(0 0 9px rgba(255,222,130,.6))}}"+
   "@keyframes shSternM{0%,100%{filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 4px rgba(242,190,60,.5))}50%{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 14px rgba(255,205,80,1))}}"+
   /* Desktop */
   "@media(min-width:769px){"+
@@ -39,7 +39,7 @@
     ".sh-karte .hero-sign span{color:#fff !important}"+
     ".sh-karte .hero-sign span+span{color:rgba(255,255,255,.92) !important}"+
     ".sh-karte #hero-sign-nikolina{font-family:'Quicksand',sans-serif !important;font-size:21px !important;font-weight:600 !important;letter-spacing:1.4px !important;line-height:1.2 !important;color:#E2C26A !important;transform:none !important;margin-top:34px !important}"+
-    ".sh-stern{display:inline-block !important;width:72px !important;height:72px !important;max-width:none !important;vertical-align:-11px;margin-left:12px;animation:shStern 3.2s ease-in-out infinite}"+
+    ".sh-stern{display:inline-block !important;width:64px !important;height:64px !important;max-width:none !important;vertical-align:-8px;margin-left:12px;opacity:.94;animation:shStern 3.2s ease-in-out infinite}"+
     ".sh-winter .sh-ov{background:linear-gradient(90deg,rgba(244,247,251,.92) 0%,rgba(244,247,251,.82) 28%,rgba(244,247,251,.45) 44%,rgba(244,247,251,0) 58%)}"+
     ".sh-winter .hero-kicker{color:#9C6A08 !important;font-weight:700 !important}"+
     ".sh-winter .hero-txt h1{color:#14408F !important}"+

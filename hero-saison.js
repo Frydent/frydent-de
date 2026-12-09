@@ -50,7 +50,7 @@
   "@media(max-width:768px){"+
     ".sh-on #c-hero{object-position:74% 50% !important}"+
     ".sh-hoch{height:clamp(520px,142vw,640px) !important}"+
-    ".sh-on .hero-kicker{color:#9C6A08 !important;font-weight:700 !important;font-size:12.6px !important;letter-spacing:.6px !important;white-space:nowrap}"+
+    ".sh-on .hero-kicker{display:none !important}"+
     ".sh-stern{display:none}"+
     ".sh-winter .sh-ov{display:block;background:radial-gradient(ellipse 95% 62% at 0% 100%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.42) 38%,rgba(255,255,255,.16) 68%,rgba(255,255,255,0) 100%)}"+
     ".sh-winter .hero-txt{padding-bottom:0 !important;justify-content:flex-start !important}"+
@@ -64,7 +64,7 @@
     ".sh-karte .hero-txt h1{margin-top:0 !important;font-size:36px !important;font-weight:600 !important;color:#123A85 !important;text-shadow:0 0 6px #fff,0 0 12px #fff,0 0 20px rgba(255,255,255,.9),0 1px 2px #fff !important}"+
     ".sh-karte .sh-mob{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;line-height:1.35;color:#16223F;max-width:235px;text-shadow:0 0 6px #fff,0 0 12px #fff,0 0 18px #fff}"+
   "}"+
-  "@media(max-width:380px){.sh-karte .hero-txt h1{font-size:33px !important}.sh-winter .hero-txt h1{font-size:31px !important}.sh-on .hero-kicker{font-size:11.7px !important;letter-spacing:.45px !important;white-space:nowrap}}"+
+  "@media(max-width:380px){.sh-karte .hero-txt h1{font-size:33px !important}.sh-winter .hero-txt h1{font-size:31px !important}}"+
   "@media(prefers-reduced-motion:reduce){.sh-stern,.sh-ms{animation:none !important}}";
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 

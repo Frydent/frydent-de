@@ -18,13 +18,13 @@
   "@keyframes sdDreh{to{transform:rotate(360deg)}}"+
   "@media(max-width:768px){.sd-flocke{width:130px !important;opacity:.2}.sd-flocke.sd-nurdesk{display:none}}"+
   ".sd-band{position:absolute;left:0;right:0;height:118px;pointer-events:none;overflow:hidden}"+
-  ".sd-zug.sd-bild{width:340px;bottom:2px;left:6%;animation:none}.sd-zug.sd-bild img{display:block;width:100%;height:auto}"+
+  ".sd-zug.sd-bild{width:340px;bottom:2px;left:13%;animation:none}.sd-zug.sd-bild img{display:block;width:100%;height:auto}"+
   ".sd-band>svg.sd-huegel{position:absolute;inset:0;width:100%;height:100%}"+
   ".sd-zug{position:absolute;bottom:5px;left:0;width:230px;animation:sdZug 42s linear -5s infinite}.sd-zug svg{display:block;width:100%;height:auto;overflow:visible}"+
   "@keyframes sdZug{0%{transform:translateX(-260px)}100%{transform:translateX(100vw)}}"+
   ".sd-leg1{animation:sdLeg 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:top}.sd-leg2{animation:sdLeg 1.2s ease-in-out infinite reverse;transform-box:fill-box;transform-origin:top}.sd-rein{animation:sdRein 1.2s ease-in-out infinite}"+
   "@keyframes sdLeg{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}@keyframes sdRein{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8px)}}"+
-  "@media(max-width:768px){.sd-band{height:84px}.sd-zug{width:170px;animation-duration:22s;animation-delay:-5s}.sd-zug.sd-bild{width:236px;left:14px}}"+
+  "@media(max-width:768px){.sd-band{height:84px}.sd-zug{width:170px;animation-duration:22s;animation-delay:-5s}.sd-zug.sd-bild{width:236px;left:34px}}"+
   "@media(prefers-reduced-motion:reduce){.sd-flocke,.sd-leg1,.sd-leg2,.sd-rein{animation:none}.sd-zug{animation:none;transform:translateX(24px)}.sd-zug.sd-bild{transform:none}}";
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
@@ -43,10 +43,10 @@
       var hero=document.querySelector('[data-screen-label="Hero"]');
       if(hero) hero.style.backgroundImage='linear-gradient(180deg,#F1EFE9 0,#EAEDF0 35%,#E3EBF5 100%)';
       var plan=[
-        ['Seit 1925','schnee-1',240,'left:3%;top:34px',''],
+        ['Seit 1925','schnee-1',240,'left:10%;top:84px',''],
         ['Praxis','schnee-2',360,'right:1.5%;bottom:24px',''],
-        ['Bewertungen','schnee-3',200,'left:6%;top:30px',''],
-        ['Bewertungen','schnee-1',140,'right:8%;bottom:20px','sd-nurdesk']
+        ['Bewertungen','schnee-3',280,'left:5%;top:18px',''],
+        ['Bewertungen','schnee-1',210,'right:7%;bottom:10px','sd-nurdesk']
       ];
       plan.forEach(function(p){
         var sec=document.querySelector('[data-screen-label="'+p[0]+'"]'); if(!sec) return;

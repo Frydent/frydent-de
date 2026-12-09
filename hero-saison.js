@@ -48,6 +48,7 @@
   /* Handy */
   "@media(max-width:768px){"+
     ".sh-on #c-hero{object-position:74% 50% !important}"+
+    ".sh-hoch{height:clamp(520px,142vw,640px) !important}"+
     ".sh-on .hero-kicker{color:#9C6A08 !important;font-weight:700 !important}"+
     ".sh-stern{display:none}"+
     ".sh-winter .sh-ov{display:block;background:radial-gradient(ellipse 95% 62% at 0% 100%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.42) 38%,rgba(255,255,255,.16) 68%,rgba(255,255,255,0) 100%)}"+
@@ -70,6 +71,7 @@
   img.src='assets/img-c-hero-winter.webp';
   img.alt='Lachende Mitarbeiterin der Praxis FRYDENT im Schnee, im Hintergrund die verschneiten Dächer von Bonndorf';
 
+  if(img.parentNode&&img.parentNode.classList) img.parentNode.classList.add('sh-hoch');
   var ov=document.createElement('div'); ov.className='sh-ov'; ov.setAttribute('aria-hidden','true');
   txt.parentNode.insertBefore(ov,txt);
 

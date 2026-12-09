@@ -1,7 +1,11 @@
-/* Saisonale Dekoration.
-   Mütze auf dem Logo: 1.12. bis 6.1. (derzeit ausgeschaltet, Schalter MUETZE)
+/* Saisonale Dekoration der Website.
    Schneekristalle im Hintergrund: 1.12. bis Ende Februar.
-   Test: ?saison=xmas | neujahr | winter | sommer */
+   Rentiergespann über dem Footer: 1.12. bis 6.1.
+   Mütze auf dem Logo: ausgeschaltet (Schalter MUETZE).
+   Test: ?saison=xmas | neujahr | winter | sommer
+
+   Welche Seite welche Schneekristalle bekommt, steht in SEITEN.
+   Eintrag: [Abschnitt (data-screen-label), Bild, Breite in px, Position, Zusatzklasse] */
 (function(){
   var d=new Date(), m=d.getMonth()+1, t=d.getDate();
   var advent=(m===12)||(m===1&&t<=6), winter=(m===12||m===1||m===2);
@@ -12,71 +16,123 @@
   if(!advent&&!winter) return;
   var MUETZE=false; /* Mütze auf dem Logo: true = an, false = aus */
 
+  var seite=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'')||'index';
+  var SEITEN={
+    'index':[
+      ['Seit 1925','schnee-1',300,'left:8%;top:62px',''],
+      ['Kinder','schnee-1',300,'right:7%;top:10px',''],
+      ['Bewertungen','schnee-3',280,'left:5%;top:18px','']
+    ],
+    'praxis-team':[
+      ['Intro','schnee-1',230,'right:6%;top:-40px',''],
+      ['Zahnärzte','schnee-3',300,'left:2%;top:40px','sd-nurdesk']
+    ],
+    'leistungen':[
+      ['Intro','schnee-1',260,'right:6%;top:10px',''],
+      ['Weitere Leistungen','schnee-3',300,'left:2%;top:30px','sd-nurdesk']
+    ],
+    'ihr-besuch':[
+      ['Intro','schnee-1',260,'right:6%;top:20px',''],
+      ['Was Sie mitbringen','schnee-3',240,'left:3%;top:6px','sd-nurdesk']
+    ],
+    'philosophie':[
+      ['Intro','schnee-1',230,'right:6%;top:-40px',''],
+      ['Zitat','schnee-3',280,'left:4%;top:20px','']
+    ],
+    'geschichte':[
+      ['Schlusswort','schnee-3',280,'right:5%;top:30px','']
+    ],
+    'rundgang':[
+      ['Intro','schnee-1',240,'right:6%;top:-20px',''],
+      ['Kinderecke','schnee-3',280,'right:4%;top:30px','sd-nurdesk']
+    ],
+    'jobs':[
+      ['Intro','schnee-1',280,'right:6%;top:40px',''],
+      ['Warum FRYDENT','schnee-3',280,'left:2%;top:30px','sd-nurdesk']
+    ],
+    'news':[
+      ['Intro','schnee-1',250,'right:6%;top:0',''],
+      ['Aktuelles','schnee-3',230,'left:3%;top:0','sd-nurdesk']
+    ],
+    'aktuelles':[
+      ['Intro','schnee-1',250,'right:6%;top:0',''],
+      ['Praxisinfo','schnee-3',230,'left:3%;top:0','sd-nurdesk']
+    ],
+    'alltag-kiara':[ ['Artikelkopf','schnee-1',240,'right:5%;top:0',''] ],
+    'alltag-praxisurlaub-september':[ ['Artikelkopf','schnee-1',240,'right:5%;top:0',''] ]
+  };
+
   var css=
   ".sd-muetze{position:absolute;left:-13px;top:-15px;width:38px;height:auto;transform:rotate(-12deg);pointer-events:none}"+
   ".sd-flocke{position:absolute;z-index:-1;pointer-events:none;opacity:.26;animation:sdDreh 140s linear infinite}"+
   "@keyframes sdDreh{to{transform:rotate(360deg)}}"+
-  ".sd-flocke.sd-foto{z-index:1;width:66% !important;height:auto;right:-15%;top:-17%;opacity:.27;filter:brightness(1.22)}"+
+  ".sd-flocke.sd-foto{z-index:1;width:66% !important;height:auto;right:-11%;top:-16%;opacity:.3;filter:brightness(1.3)}"+
+  ".sd-flocke.sd-fotofrei{z-index:1;opacity:.3;filter:brightness(1.3)}@media(max-width:768px){.sd-flocke.sd-fotofrei{display:none}}@media(min-width:769px){.sd-flocke.sd-foto{display:none}}"+
   "@media(max-width:768px){.sd-flocke{width:130px !important;opacity:.2}.sd-flocke.sd-nurdesk{display:none}}"+
-  ".sd-band{position:absolute;left:0;right:0;height:150px;pointer-events:none;overflow:hidden}"+
-  ".sd-zug.sd-bild{width:430px;bottom:2px;left:11%;animation:none}.sd-zug.sd-bild img{display:block;width:100%;height:auto}"+
-  ".sd-band>svg.sd-huegel{position:absolute;left:0;right:0;bottom:0;width:100%;height:64px}"+
-  ".sd-zug{position:absolute;bottom:5px;left:0;width:230px;animation:sdZug 42s linear -5s infinite}.sd-zug svg{display:block;width:100%;height:auto;overflow:visible}"+
-  "@keyframes sdZug{0%{transform:translateX(-260px)}100%{transform:translateX(100vw)}}"+
-  ".sd-leg1{animation:sdLeg 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:top}.sd-leg2{animation:sdLeg 1.2s ease-in-out infinite reverse;transform-box:fill-box;transform-origin:top}.sd-rein{animation:sdRein 1.2s ease-in-out infinite}"+
-  "@keyframes sdLeg{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}@keyframes sdRein{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8px)}}"+
-  "@media(max-width:768px){.sd-band{height:104px}.sd-zug{width:170px;animation-duration:22s;animation-delay:-5s}.sd-zug.sd-bild{width:290px;left:24px}}"+
-  "@media(prefers-reduced-motion:reduce){.sd-flocke,.sd-leg1,.sd-leg2,.sd-rein{animation:none}.sd-zug{animation:none;transform:translateX(24px)}.sd-zug.sd-bild{transform:none}}";
+  ".sd-band{position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;overflow:hidden}"+
+  ".sd-band>svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:64px}"+
+  ".sd-zug{position:absolute;bottom:2px;left:11%;width:430px}.sd-zug img{display:block;width:100%;height:auto}"+
+  "@media(max-width:768px){.sd-band{height:104px}.sd-zug{width:290px;left:24px}}"+
+  "@media(prefers-reduced-motion:reduce){.sd-flocke{animation:none}}";
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
-  function start(){
-    if(advent&&MUETZE){
-      var logo=document.querySelector('header[data-screen-label="Nav"] > a img');
-      if(logo&&logo.parentNode){
-        logo.parentNode.style.position='relative';
-        var h=document.createElement('img'); h.src='assets/muetze.png'; h.alt=''; h.className='sd-muetze'; h.setAttribute('aria-hidden','true');
-        logo.parentNode.appendChild(h);
-      }
-    }
-    if(winter){
-      var s25=document.querySelector('[data-screen-label="Seit 1925"]');
-      if(s25) s25.style.backgroundImage='linear-gradient(180deg,#E3EBF5 0,#F3F6FA 70px,#FFFFFF 190px)';
-      var hero=document.querySelector('[data-screen-label="Hero"]');
-      if(hero) hero.style.backgroundImage='linear-gradient(180deg,#F1EFE9 0,#EAEDF0 35%,#E3EBF5 100%)';
-      var plan=[
-        ['Seit 1925','schnee-1',300,'left:8%;top:62px',''],
-        ['Kinder','schnee-1',300,'right:7%;top:10px',''],
-        ['Bewertungen','schnee-3',280,'left:5%;top:18px','']
-      ];
-      var foto=document.getElementById('c-praxis');
-      if(foto&&foto.parentNode){
-        var ff=document.createElement('img'); ff.src='assets/schnee-2.webp'; ff.alt=''; ff.setAttribute('aria-hidden','true'); ff.loading='lazy';
-        ff.className='sd-flocke sd-foto'; foto.parentNode.appendChild(ff);
-      }
-      plan.forEach(function(p){
-        var sec=document.querySelector('[data-screen-label="'+p[0]+'"]'); if(!sec) return;
-        sec.style.position='relative'; sec.style.isolation='isolate'; sec.style.overflow='hidden';
-        var f=document.createElement('img'); f.src='assets/'+p[1]+'.webp'; f.alt=''; f.setAttribute('aria-hidden','true'); f.loading='lazy';
-        f.className='sd-flocke '+p[4]; f.style.cssText='width:'+p[2]+'px;height:auto;'+p[3];
-        sec.appendChild(f);
-      });
-    }
+  function bild(src,klasse){
+    var f=document.createElement('img'); f.src='assets/'+src+'.webp'; f.alt=''; f.setAttribute('aria-hidden','true'); f.loading='lazy'; f.className=klasse; return f;
   }
-  var ZUG='<svg viewBox="268 98 164 37" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g><path d="M309.1,127.0 Q317.0,130 321.4,126.0" fill="none" stroke="#9E2A22" stroke-width=".7"/><path d="M351.1,127.0 Q359.0,130 363.4,126.0" fill="none" stroke="#9E2A22" stroke-width=".7"/><path d="M393.1,127.0 Q402,126 409,121" fill="none" stroke="#9E2A22" stroke-width=".7"/><g transform="translate(292,127) scale(0.9)"><path d="M-16,4 L14,4 Q19,4 19,0" fill="none" stroke="#9E2A22" stroke-width="1.4" stroke-linecap="round"/><line x1="-10" y1="4" x2="-10" y2="0" stroke="#9E2A22" stroke-width="1.2"/><line x1="8" y1="4" x2="8" y2="0" stroke="#9E2A22" stroke-width="1.2"/><rect x="-14" y="-3" width="25" height="4" rx="1.2" fill="#C8352B"/><rect x="-10" y="-9" width="8" height="6" rx=".8" fill="#F3DC8E"/><rect x="-6.6" y="-9" width="1" height="6" fill="#C8352B"/><rect x="-1" y="-11" width="9" height="8" rx=".8" fill="#FFFFFF" stroke="#C9D6E8" stroke-width=".4"/><rect x="3" y="-11" width="1.1" height="8" fill="#C8352B"/><rect x="-1" y="-7.6" width="9" height="1.1" fill="#C8352B"/></g><g transform="translate(334,127) scale(0.9)"><path d="M-16,4 L14,4 Q19,4 19,0" fill="none" stroke="#9E2A22" stroke-width="1.4" stroke-linecap="round"/><line x1="-10" y1="4" x2="-10" y2="0" stroke="#9E2A22" stroke-width="1.2"/><line x1="8" y1="4" x2="8" y2="0" stroke="#9E2A22" stroke-width="1.2"/><rect x="-14" y="-3" width="25" height="4" rx="1.2" fill="#C8352B"/><polygon points="0,-20 -6,-10 6,-10" fill="#1d3a2a"/><polygon points="0,-15 -8,-3 8,-3" fill="#163021"/><circle cx="-3" cy="-8" r="1.2" fill="#C8352B"/><circle cx="3" cy="-12" r="1.1" fill="#F3DC8E"/><circle cx="2" cy="-5" r="1.1" fill="#C8352B"/><path d="M0,-23 L.9,-20.8 L3.2,-20.6 L1.4,-19.2 L2,-17 L0,-18.3 L-2,-17 L-1.4,-19.2 L-3.2,-20.6 L-.9,-20.8Z" fill="#F3DC8E"/></g><g transform="translate(376,127) scale(0.9)"><path d="M-16,4 L14,4 Q19,4 19,0" fill="none" stroke="#9E2A22" stroke-width="1.4" stroke-linecap="round"/><line x1="-10" y1="4" x2="-10" y2="0" stroke="#9E2A22" stroke-width="1.2"/><line x1="8" y1="4" x2="8" y2="0" stroke="#9E2A22" stroke-width="1.2"/><rect x="-14" y="-3" width="25" height="4" rx="1.2" fill="#C8352B"/><rect x="-9" y="-12" width="10" height="9" rx="1" fill="#C8352B" stroke="#9E2A22" stroke-width=".4"/><rect x="-4.6" y="-12" width="1.2" height="9" fill="#F3DC8E"/><rect x="-9" y="-8.2" width="10" height="1.2" fill="#F3DC8E"/><path d="M-4,-12 Q-7,-16 -8.5,-13 Q-6.5,-12 -4,-12 Q-1,-16 0.5,-13 Q-1.5,-12 -4,-12" fill="none" stroke="#F3DC8E" stroke-width=".9"/><rect x="2" y="-8" width="7" height="5" rx=".8" fill="#2C4170"/><rect x="5" y="-8" width="1" height="5" fill="#C8352B"/></g><g transform="translate(420,123)"><g class="sd-rein"><line x1="-7" y1="0" x2="-8.5" y2="8" stroke="#6b4430" stroke-width="1.6" stroke-linecap="round" class="sd-leg1"/><line x1="-3" y1="0" x2="-2" y2="8" stroke="#6b4430" stroke-width="1.6" stroke-linecap="round" class="sd-leg2"/><line x1="4" y1="0" x2="3" y2="8" stroke="#6b4430" stroke-width="1.6" stroke-linecap="round" class="sd-leg2"/><line x1="8" y1="0" x2="9.5" y2="8" stroke="#6b4430" stroke-width="1.6" stroke-linecap="round" class="sd-leg1"/><ellipse cx="0" cy="-2" rx="11" ry="5" fill="#8a5a3c"/><path d="M-11,-4 Q-14,-6 -12,-1Z" fill="#F4EDE2"/><path d="M7,-5 L11,-13 L15,-12 L11,-3Z" fill="#8a5a3c"/><ellipse cx="15" cy="-14" rx="4.6" ry="3.1" fill="#8a5a3c"/><ellipse cx="18.6" cy="-13" rx="2.6" ry="2" fill="#8a5a3c"/><circle cx="20.8" cy="-13.2" r="1.5" fill="#C8352B"/><circle cx="15.6" cy="-15.2" r=".7" fill="#1E2D4D"/><path d="M12,-16 L10,-18.5" stroke="#6b4430" stroke-width="1.6" stroke-linecap="round"/><path d="M13,-17 L11,-23 M11.7,-20.5 L8.6,-22.5 M12.4,-22 L13.6,-25.5" stroke="#5a3a26" stroke-width=".9" stroke-linecap="round" fill="none"/><path d="M15,-17 L16,-23.5 M15.6,-21 L18.6,-23.2 M15.8,-22.6 L14.8,-26" stroke="#5a3a26" stroke-width=".9" stroke-linecap="round" fill="none"/><path d="M9,-7 Q11,-4 13,-8" fill="none" stroke="#C8352B" stroke-width="1.3"/><circle cx="11" cy="-4.6" r="1" fill="#F3DC8E"/></g></g></g></svg>';
-  function band(label,wo,fuell){
-    var sec=document.querySelector('[data-screen-label="'+label+'"]'); if(!sec) return;
+
+  function schnee(){
+    /* nur Startseite: zarter Verlauf hinter dem Hero und Kristall auf dem Foto */
+    var s25=document.querySelector('[data-screen-label="Seit 1925"]');
+    if(s25) s25.style.backgroundImage='linear-gradient(180deg,#E3EBF5 0,#F3F6FA 70px,#FFFFFF 190px)';
+    var hero=document.querySelector('[data-screen-label="Hero"]');
+    if(hero) hero.style.backgroundImage='linear-gradient(180deg,#F1EFE9 0,#EAEDF0 35%,#E3EBF5 100%)';
+    var foto=document.getElementById('c-praxis');
+    if(foto&&foto.parentNode){
+      /* Handy: Kristall im Foto, an der Ecke beschnitten. Desktop: Kristall ragt über die Ecke des Fotos hinaus. */
+      var box=foto.parentNode; box.appendChild(bild('schnee-2','sd-flocke sd-foto'));
+      var prax=document.querySelector('[data-screen-label="Praxis"]');
+      if(prax){
+        prax.style.position='relative'; prax.style.overflow='hidden';
+        var frei=bild('schnee-2','sd-flocke sd-fotofrei'); frei.loading='eager'; prax.appendChild(frei);
+        var setzen=function(){ var r=box.getBoundingClientRect(), p=prax.getBoundingClientRect(), g=r.width*.66;
+          frei.style.cssText='width:'+g+'px;height:auto;left:'+(r.right-p.left-g+r.width*.11)+'px;top:'+(r.top-p.top-r.height*.16)+'px'; };
+        setzen(); window.addEventListener('resize',setzen); window.addEventListener('load',setzen);
+      }
+    }
+
+    (SEITEN[seite]||[]).forEach(function(p){
+      var sec=document.querySelector('[data-screen-label="'+p[0]+'"]'); if(!sec) return;
+      sec.style.position='relative'; sec.style.isolation='isolate'; sec.style.overflow='hidden';
+      var f=bild(p[1],'sd-flocke '+p[4]); f.style.cssText='width:'+p[2]+'px;height:auto;'+p[3];
+      sec.appendChild(f);
+    });
+  }
+
+  function gespann(){
+    /* steht auf einem Schneerücken am unteren Rand des Abschnitts direkt vor dem Footer */
+    if(!SEITEN[seite]) return;
+    var fuss=document.querySelector('[data-screen-label="Footer"]'); if(!fuss) return;
+    var sec=fuss.previousElementSibling; if(!sec||sec.tagName==='SCRIPT'||sec.tagName==='STYLE') return;
     sec.style.position='relative'; sec.style.overflow='hidden';
-    var b=document.createElement('div'); b.className='sd-band'; b.setAttribute('aria-hidden','true'); b.style[wo]='0';
-    if(wo==='bottom'){ var pb=parseFloat(getComputedStyle(sec).paddingBottom)||0; sec.style.paddingBottom=(pb+(window.innerWidth>768?112:76))+'px'; }
-    if(wo==='top'){ var pt=parseFloat(getComputedStyle(sec).paddingTop)||0; sec.style.paddingTop=(pt+30)+'px'; }
-    b.innerHTML='<svg class="sd-huegel" viewBox="0 0 1200 64" preserveAspectRatio="none"><defs><linearGradient id="sdg'+label.length+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+fuell[0]+'"/><stop offset="1" stop-color="'+fuell[1]+'"/></linearGradient></defs><path d="M0,64 L0,44 Q150,30 300,42 T600,40 T900,43 T1200,36 L1200,64 Z" fill="url(#sdg'+label.length+')"/></svg><div class="sd-zug sd-bild"><img src="assets/rentier-gespann.webp" alt=""></div>';
+    var pb=parseFloat(getComputedStyle(sec).paddingBottom)||0;
+    sec.style.paddingBottom=(pb+(window.innerWidth>768?112:76))+'px';
+    var b=document.createElement('div'); b.className='sd-band'; b.setAttribute('aria-hidden','true');
+    b.innerHTML='<svg viewBox="0 0 1200 64" preserveAspectRatio="none"><defs><linearGradient id="sdgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1EFE9"/></linearGradient></defs><path d="M0,64 L0,44 Q150,30 300,42 T600,40 T900,43 T1200,36 L1200,64 Z" fill="url(#sdgf)"/></svg><div class="sd-zug"><img src="assets/rentier-gespann.webp" alt=""></div>';
     sec.appendChild(b);
   }
-  function rentier(){
-    /* Rentier mit Schlitten: unter dem Hero und über dem Footer (1.12. bis 6.1.) */
-    /* unter dem Hero kein Rentier mehr, dort nur der zarte Verlauf (siehe start) */
-    band('Kontakt','bottom',['#FFFFFF','#F1EFE9']);
+
+  function muetze(){
+    var logo=document.querySelector('header[data-screen-label="Nav"] > a img');
+    if(!logo||!logo.parentNode) return;
+    logo.parentNode.style.position='relative';
+    var h=document.createElement('img'); h.src='assets/muetze.png'; h.alt=''; h.className='sd-muetze'; h.setAttribute('aria-hidden','true');
+    logo.parentNode.appendChild(h);
   }
-  if(advent){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',rentier); else rentier(); }
+
+  function start(){
+    if(winter) schnee();
+    if(advent) gespann();
+    if(advent&&MUETZE) muetze();
+  }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();

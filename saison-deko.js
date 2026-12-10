@@ -60,7 +60,8 @@
       ['Praxisinfo','schnee-3',230,'left:3%;top:0','sd-nurdesk']
     ],
     'alltag-kiara':[ ['Artikelkopf','schnee-1',240,'right:5%;top:0',''] ],
-    'alltag-praxisurlaub-september':[ ['Artikelkopf','schnee-1',240,'right:5%;top:0',''] ]
+    'alltag-praxisurlaub-september':[ ['Artikelkopf','schnee-1',240,'right:5%;top:0',''] ],
+    'alltag-advent-2026':[ ['Artikelkopf','schnee-1',240,'right:5%;top:0',''] ]
   };
 
   var css=

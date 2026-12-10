@@ -35,16 +35,18 @@
     ".sh-karte .sh-ov{background:linear-gradient(90deg,rgba(26,39,68,.80) 0%,rgba(26,39,68,.66) 30%,rgba(26,39,68,.30) 46%,rgba(26,39,68,0) 60%)}"+
     ".sh-karte .hero-kicker{color:#E2C26A !important}"+
     ".sh-on .hero-kicker{font-size:17px !important;letter-spacing:2.6px !important}"+
-    ".sh-karte .hero-txt h1{color:#fff !important;margin-top:44px !important;text-shadow:0 1px 6px rgba(10,20,40,.35)}"+
+    ".sh-karte .hero-txt h1{color:#fff !important;margin-top:clamp(44px,7.5vh,80px) !important;text-shadow:0 1px 6px rgba(10,20,40,.35)}"+
     ".sh-karte .hero-btns{display:none !important}"+
-    ".sh-karte .hero-sign{margin-top:48px !important}"+
+    ".sh-karte .hero-sign{margin-top:clamp(48px,7.5vh,78px) !important}"+
     ".sh-karte .hero-sign span{color:#fff !important}"+
     ".sh-karte .hero-sign span+span{color:rgba(255,255,255,.92) !important}"+
-    ".sh-karte #hero-sign-nikolina{font-family:'Quicksand',sans-serif !important;font-size:21px !important;font-weight:600 !important;letter-spacing:1.4px !important;line-height:1.2 !important;color:#E2C26A !important;transform:none !important;margin-top:52px !important}"+
+    ".sh-karte #hero-sign-nikolina{font-family:'Quicksand',sans-serif !important;font-size:21px !important;font-weight:600 !important;letter-spacing:1.4px !important;line-height:1.2 !important;color:#E2C26A !important;transform:none !important;margin-top:clamp(52px,7.5vh,78px) !important}"+
     ".sh-stern{display:inline-block !important;width:64px !important;height:64px !important;max-width:none !important;vertical-align:-8px;margin-left:12px;opacity:.94;animation:shStern 3.2s ease-in-out infinite}"+
     ".sh-winter .sh-ov{background:linear-gradient(90deg,rgba(244,247,251,.92) 0%,rgba(244,247,251,.82) 28%,rgba(244,247,251,.45) 44%,rgba(244,247,251,0) 58%)}"+
     ".sh-winter .hero-kicker{color:#9C6A08 !important;font-weight:700 !important}"+
-    ".sh-winter .hero-txt h1{color:#14408F !important}"+
+    ".sh-winter .hero-txt h1{color:#14408F !important;margin-top:clamp(8px,3vh,32px) !important}"+
+    ".sh-winter .hero-btns{margin-top:clamp(14px,3.6vh,36px) !important}"+
+    ".sh-winter .hero-sign{margin-top:clamp(36px,7vh,70px) !important}"+
     ".sh-winter #hero-sign-nikolina{color:#9C6A08 !important}"+
   "}"+
   /* Handy */

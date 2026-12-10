@@ -349,6 +349,8 @@ a{color:#2C4170;text-decoration:none}a:hover{color:#3D5A98 !important}
 a.pp:hover{color:#8F7440 !important}
 
     [data-screen-label="Schnellkontakt"] a:hover { transform: translateX(0) !important}
+
+    @media(min-width:769px){ .hero-rahmen{height:clamp(590px,74vh,730px) !important} .hero-rahmen .hero-btns{margin-top:clamp(12px,2.4vh,24px) !important} }
 .hbtn-gold:hover{background:#F2E4BE !important;color:#1E2D4D !important}
 .hbtn-ghost:hover{background:rgba(255,255,255,.14) !important;color:#ffffff !important}
 .hbtn-navy:hover{background:#2C4170 !important;color:#ffffff !important}
@@ -410,7 +412,7 @@ a.pp:hover{color:#8F7440 !important}
   <div style="background-color: #F1EFE9" data-screen-label="Hero">
   <div style="max-width:1440px;margin:0 auto;padding:clamp(34px,4vw,52px) clamp(20px,3vw,40px);box-sizing:border-box">
     <div style="position:relative">
-    <div style="position:relative;height:clamp(524px,66vh,648px);border-radius:18px;overflow:hidden;box-shadow:0 12px 30px -12px rgba(30,45,77,.28)">
+    <div class="hero-rahmen" style="position:relative;height:clamp(524px,66vh,648px);border-radius:18px;overflow:hidden;box-shadow:0 12px 30px -12px rgba(30,45,77,.28)">
       <img id="c-hero" src="assets/img-c-hero.webp" alt="Junge Frau lacht vor der Schwarzwaldlandschaft bei Bonndorf" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;border-radius:18px">
       <div class="hero-txt" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;gap:14px;padding:clamp(30px,5vh,52px) clamp(28px,4.5vw,60px) 0;max-width:660px;box-sizing:border-box;pointer-events:none;transform:translateY(19px)">
         <div style="display:flex;align-items:center;gap:10px">

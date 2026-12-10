@@ -75,7 +75,10 @@
   ".sd-band>svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:64px}"+
   ".sd-zug{position:absolute;bottom:2px;left:11%;width:430px}.sd-zug img{display:block;width:100%;height:auto}"+
   "@media(max-width:768px){.sd-band{height:104px}.sd-zug{width:290px;left:24px}}"+
-  "@media(prefers-reduced-motion:reduce){.sd-flocke{animation:none}}";
+  "#sd-lasche img{animation:sdPuls 2.8s ease-in-out infinite}"+
+  "@keyframes sdPuls{0%,100%{transform:scale(.92);filter:drop-shadow(0 0 2px rgba(255,214,110,.45))}50%{transform:scale(1.12);filter:drop-shadow(0 0 5px rgba(255,236,170,.95)) drop-shadow(0 0 12px rgba(255,205,80,.85))}}"+
+  "#sd-lasche:hover{background:#8F1F24 !important}"+
+  "@media(prefers-reduced-motion:reduce){.sd-flocke,#sd-lasche img{animation:none}}";
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
   function bild(src,klasse){
@@ -121,9 +124,22 @@
     logo.parentNode.appendChild(h);
   }
 
+  /* Rote Lasche "Unsere Adventsüberraschung" unter den Schnellkontakt-Laschen, nur 1.12. bis 26.12. */
+  function lasche(){
+    var box=document.querySelector('[data-screen-label="Schnellkontakt"]');
+    if(!box||seite==='alltag-advent-2026'||document.getElementById('sd-lasche')) return;
+    var a=document.createElement('a'); a.id='sd-lasche'; a.href='alltag-advent-2026.html';
+    a.setAttribute('aria-label','Unsere Adventsüberraschung');
+    a.style.cssText="display:flex;align-items:center;gap:12px;padding:15px 30px 15px 15px;border-radius:16px 0 0 16px;font-size:15.5px;font-weight:600;font-family:'Quicksand',sans-serif;white-space:nowrap;transform:translateX(calc(100% - 62px));transition:transform .25s ease,background .25s ease;box-shadow:0 4px 14px rgba(30,45,77,.22);text-decoration:none;background:#A5262B";
+    a.style.setProperty('color','#F0D27A','important');
+    a.innerHTML='<img src="assets/stern-gold.webp" alt="" width="34" height="34" style="flex:none;display:block"><span>Unsere Advents\u00fcberraschung</span>';
+    box.appendChild(a);
+  }
+
   function start(){
     if(winter) schnee();
     if(advent) gespann();
+    if((m===12&&t<=26&&q!=='winter'&&q!=='sommer'&&q!=='neujahr')||q==='xmas') lasche();
     if(advent&&MUETZE) muetze();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();

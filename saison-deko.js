@@ -129,10 +129,13 @@
     var box=document.querySelector('[data-screen-label="Schnellkontakt"]');
     if(!box||seite==='alltag-advent-2026'||document.getElementById('sd-lasche')) return;
     var a=document.createElement('a'); a.id='sd-lasche'; a.href='alltag-advent-2026.html';
-    a.setAttribute('aria-label','Unsere Adventsüberraschung');
+    /* bis 26.12. Advent, danach bis 6.1. ein Text, der nach Weihnachten noch passt */
+    var txt=((m===12&&t<=26)||q==='xmas')?'Unsere Adventsüberraschung':'Für gemütliche Winterabende';
+    a.setAttribute('aria-label',txt);
     a.style.cssText="display:flex;align-items:center;gap:12px;padding:15px 30px 15px 15px;border-radius:16px 0 0 16px;font-size:15.5px;font-weight:600;font-family:'Quicksand',sans-serif;white-space:nowrap;transform:translateX(calc(100% - 62px));transition:transform .25s ease,background .25s ease;box-shadow:0 4px 14px rgba(30,45,77,.22);text-decoration:none;background:#A5262B";
     a.style.setProperty('color','#F0D27A','important');
-    a.innerHTML='<img src="assets/stern-gold.webp" alt="" width="34" height="34" style="flex:none;display:block"><span>Unsere Advents\u00fcberraschung</span>';
+    a.innerHTML='<img src="assets/stern-gold.webp" alt="" width="34" height="34" style="flex:none;display:block"><span></span>';
+    a.querySelector('span').textContent=txt;
     box.appendChild(a);
   }
 

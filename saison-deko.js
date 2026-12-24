@@ -124,7 +124,7 @@
     logo.parentNode.appendChild(h);
   }
 
-  /* Rote Lasche "Unsere Adventsüberraschung" unter den Schnellkontakt-Laschen, nur 1.12. bis 26.12. */
+  /* Rote Lasche "Unsere Adventsüberraschung" unter den Schnellkontakt-Laschen, 1.12. bis 6.1. */
   function lasche(){
     var box=document.querySelector('[data-screen-label="Schnellkontakt"]');
     if(!box||seite==='alltag-advent-2026'||document.getElementById('sd-lasche')) return;
@@ -139,7 +139,7 @@
   function start(){
     if(winter) schnee();
     if(advent) gespann();
-    if((m===12&&t<=26&&q!=='winter'&&q!=='sommer'&&q!=='neujahr')||q==='xmas') lasche();
+    if(advent) lasche();
     if(advent&&MUETZE) muetze();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
